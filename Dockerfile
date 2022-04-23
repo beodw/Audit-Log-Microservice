@@ -10,11 +10,13 @@ COPY . .
 
 SHELL ["/bin/bash", "-c"] 
 
+RUN python3 -m venv venv
+
 RUN source ./venv/bin/activate
 
 COPY requirements.txt requirements.txt
-RUN pip3 install -r requirements.txt
 
+RUN pip3 install -r requirements.txt
 
 
 CMD ["python3", "audit_log_microservice/main.py"] 
