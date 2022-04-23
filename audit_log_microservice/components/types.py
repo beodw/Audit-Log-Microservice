@@ -16,14 +16,16 @@ RequestBody = List[Tuple[str, Any]]
 """ Dict holding (key, value) pairs sent in body of request. """
 
 EventData = Union[Dict[str, Any], List[Dict[str, Any]]]
+""" Data provided by client about event. """
 
 Event = Dict[str, Union[List, str]]
+""" An event defined by user. """
 
 QueryResult = List[Dict[str, Any]]
+""" Resul to a query to db. """
 
-WriteResult = Union[Dict[str, Any], int]
+WriteResult = Dict[str, Any]
+""" Dict returned after a successful write to db. """
 
 AuthToken = str
-# bearer token given to all users of this service.
-# e.g. DJFJS0284-SDHDJSK-9SDJSDFJ-SDJFDN
-# If not provided return bad request.
+""" Bearer token given to all users of this service. """

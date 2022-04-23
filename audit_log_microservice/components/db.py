@@ -34,19 +34,6 @@ event_types_collection, event_types_version, events_collection = \
 
 
 @db_event
-def get_amount(collection_name: str, n: int) -> Union[QueryResult, int]:
-    """ 
-    Returns a number of records, n, from specified collection.
-    If collection does not exist raise not found error.
-    Returns all elements if collection contains less than specified number n.
-    """
-    if ...:
-        return [{}]
-    else:
-        raise Exception('Events not found')
-
-
-@db_event
 def get_event_type(event: Dict[str, str]) -> Union[Event, None]:
     """ Fetch an event from db. Returns event if found else returns None. """
     return event_types_collection.find_one(filter=event)
@@ -74,8 +61,8 @@ def query_events_collection(query: Query, logic: str) -> Union[QueryResult, None
 
 
 @db_event
-def query_event_types_collection(query: Query, logic: str) -> Union[QueryResult, None]:
-    """ Query event types collection. Returns dict if exists else returns None. If DB connection error returns 0. """
+def query_event_types_collection(query: Query, logic: str) -> QueryResult:
+    """ Query event types collection. Returns pymongo cursor if exists else returns None. If DB connection error returns 0. """
     logic = logic.lower()
     if logic == "and":
         return event_types_collection.find(query)

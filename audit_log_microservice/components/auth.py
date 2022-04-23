@@ -11,7 +11,9 @@ BEARER_TOKEN = LOCAL_ENV['BEARER_TOKEN']
 
 def authenticate_user(provided_auth_token: AuthToken):
     """
-    Method to check if user provided bearer token is matches auth token in .env file
+    Implementation of a basic auth middleware.
+    Method checks if user provided bearer token matches bearer token in .env file
+    Returns True if match and False otherwise.
     """
     if isinstance(provided_auth_token, AuthToken):
         provided_auth_token = provided_auth_token.replace(

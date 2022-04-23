@@ -1,5 +1,16 @@
 import socket
 import os
+from dotenv import dotenv_values
+
+# env vars.
+LOCAL_ENV = dotenv_values(".env")
+INTERNAL_AUTH_TOKEN = LOCAL_ENV['INTERNAL_AUTH_TOKEN']
+
+# Resources to manage service discovery within cluster.
+LOCAL_HOST = '0.0.0.0'
+GROUP_PORT = 5007
+MULTICAST_TTL = 255
+BUFFER_SIZE = 1024
 
 
 def getHost():

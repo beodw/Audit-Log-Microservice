@@ -13,7 +13,7 @@ if __name__ == '__main__':
     reverse_proxy = components.GatewayServer(
         server_type='reverse_proxy',
         name="reverse proxy A",
-        host=f'{components.helpers.HOST}',
+        host='0.0.0.0',
         port=REVERSE_PROXY_PORT,
         request_handler=components.ReverseProxyHandler,
     )
