@@ -42,12 +42,14 @@
 
   #### curl -d "type=value1&fields=value3&fields=value4" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: YOUR_BEARER_TOKEN_GOES_HERE" -X POST http://localhost:3001/events/create-event
 
-  _Note: Create event requests must contain the name of an event type and all fields defined in this event type._
+  _Note: Create event requests must contain the name of a previously defined event type. This is passed in the body as the type parameter. Additionally, all fields defined for the event type must be passed._
 
 ## Querying Events and Event Types
 
 - #### 1. To query event types make a request to the /events/query-event-types endpoint. The following command shows the structure of the request:
 
-  #### curl -d "type=value1&fields=value3&fields=value4" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: YOUR_BEARER_TOKEN_GOES_HERE" -X POST http://localhost:3001/events/create-event
+  #### curl -d "name=value1&fields=value3&fields=value4" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: YOUR_BEARER_TOKEN_GOES_HERE" -X GET http://localhost:3001/events/query-event-types
 
 - #### 2 To query events make a request to the /events/query-events endpoint. The following command shows the structure of the request:
+
+  #### curl -d "type=value1&fields=value3&fields=value4" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: YOUR_BEARER_TOKEN_GOES_HERE" -X GET http://localhost:3001/events/query-events

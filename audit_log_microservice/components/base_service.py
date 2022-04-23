@@ -92,13 +92,13 @@ class BaseService(BaseHTTPRequestHandler):
 
     # catch any errors such as network errors or wrong request format.
     def safety(self) -> dict:
-        try:
-            if not self.read():
-                return self.return_response_payload(status=400, message="Bad Request. Could not read payload. Ensure it is x-www-form-urlencoded.")
-            return self.process_request()
-        except Exception as e:  # in prod use distributed error logging?
-            log(e)
-            return self.error_500()
+        # try:
+        if not self.read():
+            return self.return_response_payload(status=400, message="Bad Request. Could not read payload. Ensure it is x-www-form-urlencoded.")
+        return self.process_request()
+        # except Exception as e:  # in prod use distributed error logging?
+        #     log(e)
+        #     return self.error_500()
 
     @authenticate
     def do_GET(self):

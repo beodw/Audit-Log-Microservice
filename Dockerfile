@@ -6,6 +6,8 @@ RUN set -xe \
     && apt-get update -y \
     && apt-get install -y python3-pip
 
+RUN apt-get install -y python3.8-venv
+
 COPY . .
 
 SHELL ["/bin/bash", "-c"] 

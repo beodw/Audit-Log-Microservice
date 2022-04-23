@@ -121,7 +121,7 @@ class EventTypesCache(Cache):
                         elif query[val] in event_type.get(val):
                             result.append(event_type)
                             break
-                    elif event_type.get(val) in query[val]:
+                    elif event_type.get(val) != None and event_type.get(val) in query[val]:
                         result.append(event_type)
         event_types_cache_mutex.release()
         return result
