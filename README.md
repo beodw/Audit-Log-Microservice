@@ -6,7 +6,7 @@
 
 ### Pre-requisites:
 
-- Docker must be installed and running in background.
+- Docker version >= 4.7.0 must be installed and running in background.
 
 ## Install Instructions:
 
