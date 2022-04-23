@@ -1,0 +1,32 @@
+version: '3.9'
+
+secrets:
+  password:
+    file: ./password
+
+services:
+  # Mongodb server
+  mongo_db:
+    ports: 
+      - 27017:27017
+    container_name: db
+    image: mongo:latest
+    restart: always
+    volumes: 
+      - mongo_db:/data/db
+  # Microservice
+  audit_log_service:
+    container_name: audit_log_service
+    build: .
+    ports: 
+      - 3000:3000
+      - 3001:3001
+      - 3002:3002
+      - 3003:3003
+    environment:
+      MONGODB_URI: mongodb://mongo_db:27017
+    depends_on: 
+      - mongo_db
+volumes:
+  mongo_db: {}
+ 

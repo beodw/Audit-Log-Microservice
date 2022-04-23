@@ -1,0 +1,8 @@
+venv/
+bin/
+__pycache__/
+
+.DS_Store
+.env
+
+proxy_error_logs.txt
