@@ -6,13 +6,14 @@ RUN set -xe \
     && apt-get update -y \
     && apt-get install -y python3-pip
 
-RUN apt-get install -y python3.8-venv
+RUN apt-get install -y python3.8-venv \
+    && apt-get install python3.8
 
 COPY . .
 
-SHELL ["/bin/bash", "-c"] 
+RUN python3.8 -m venv venv
 
-RUN python3 -m venv venv
+SHELL ["/bin/bash", "-c"] 
 
 RUN source ./venv/bin/activate
 
