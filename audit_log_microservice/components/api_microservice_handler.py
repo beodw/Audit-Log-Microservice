@@ -173,7 +173,7 @@ class APIMicroServiceHandler(BaseService):
         event_type = self.pay_load['type']
         del self.pay_load['type']
         # check if event conforms to event-type schema
-        if list(self.pay_load.keys()) != result.get('fields'):
+        if set(self.pay_load.keys()) != set(result.get('fields')):
             return self.return_response_payload(raw_result={f'{event_type} Schema': result.get('fields')}, message=f"Event does not conform to event type schema for event type: {event_type}", status=400)
         # write event to db.
         self.pay_load['time_stamp'] = str(datetime.utcnow())
