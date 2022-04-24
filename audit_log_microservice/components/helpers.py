@@ -5,12 +5,16 @@ from dotenv import dotenv_values
 # env vars.
 LOCAL_ENV = dotenv_values(".env")
 INTERNAL_AUTH_TOKEN = LOCAL_ENV['INTERNAL_AUTH_TOKEN']
+BEARER_TOKEN = LOCAL_ENV['BEARER_TOKEN']
 
 # Resources to manage service discovery within cluster.
 LOCAL_HOST = '0.0.0.0'
 GROUP_PORT = 5007
 MULTICAST_TTL = 255
 BUFFER_SIZE = 1024
+
+group_socket = socket.socket(family=socket.AF_INET, type=socket.SOCK_DGRAM)
+group_socket.bind((LOCAL_HOST, GROUP_PORT))
 
 
 def getHost():

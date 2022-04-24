@@ -1,8 +1,11 @@
+# Virtual env files
 venv/
-bin/
-__pycache__/
-
-.DS_Store
 .env
-
+# Python cache files
+__pycache__/
+# VS code settings
+.vscode/*
+# Mac OS
+.DS_Store
+# local error log
 proxy_error_logs.txt

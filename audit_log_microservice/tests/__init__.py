@@ -1,0 +1,3 @@
+from tests.gateway_server_test import GatewayServerTests
+from tests.rate_limit_test import RateLimitTest
+from tests.service_instance_test import ServiceInstanceTests

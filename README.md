@@ -55,3 +55,11 @@ _Note: querying events and eventypes requires a special parameter 'logic' which 
 - #### 2 To query events make a request to the /events/query-events endpoint. The following command shows the structure of the request:
 
   #### curl -d "type=Test&FirstName=John&logic=AND" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: YOUR_BEARER_TOKEN_GOES_HERE" -X GET http://localhost:3001/events/query-events
+
+# Testing
+
+## **Test can be run by doing the following:**
+
+### 1. cd to base directory of project
+
+### 2. Run python3 audit_log_microservice/test.py

@@ -3,12 +3,10 @@ import socket
 from threading import Timer, Lock
 from socketserver import ThreadingMixIn
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from components.helpers import INTERNAL_AUTH_TOKEN, LOCAL_HOST, GROUP_PORT, BUFFER_SIZE
+from components.helpers import INTERNAL_AUTH_TOKEN, LOCAL_HOST, GROUP_PORT, BUFFER_SIZE, group_socket
 from components.cache import EventTypesCache, ClientsCache
 
 # Init and bind socket for service discovery mechanism.
-group_socket = socket.socket(family=socket.AF_INET, type=socket.SOCK_DGRAM)
-group_socket.bind((LOCAL_HOST, GROUP_PORT))
 
 
 class Server(ThreadingMixIn, HTTPServer):
@@ -26,13 +24,13 @@ class Server(ThreadingMixIn, HTTPServer):
         message, addr = group_socket.recvfrom(BUFFER_SIZE)
         if self.server_type == 'api_server':
             # Microservice server send port number to group if message matches internal auth token when message recieved.
-            if message.decode() == f'\"{INTERNAL_AUTH_TOKEN}\"':
+            if message.decode('utf-8') == f'\"{INTERNAL_AUTH_TOKEN}\"':
                 port_num = str.encode(
                     f'{self.PORT}:{INTERNAL_AUTH_TOKEN}')
                 group_socket.sendto(port_num, addr)
         elif self.server_type == 'reverse_proxy':
             # Add new port number to service registry.
-            message = message.decode()
+            message = message.decode('utf-8')
             if message == f'\"{INTERNAL_AUTH_TOKEN}\"':
                 Timer(
                     interval=.5,

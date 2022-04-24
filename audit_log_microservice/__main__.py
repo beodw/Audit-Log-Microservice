@@ -1,4 +1,4 @@
-import components
+from components import GatewayServer, ReverseProxyHandler, MicroServiceServer, APIMicroServiceHandler
 from threading import Thread
 
 if __name__ == '__main__':
@@ -10,12 +10,12 @@ if __name__ == '__main__':
     """
     # 1.Init main gateway
     REVERSE_PROXY_PORT = 3000
-    reverse_proxy = components.GatewayServer(
+    reverse_proxy = GatewayServer(
         server_type='reverse_proxy',
         name="reverse proxy A",
         host='0.0.0.0',
         port=REVERSE_PROXY_PORT,
-        request_handler=components.ReverseProxyHandler,
+        request_handler=ReverseProxyHandler,
     )
     Thread(target=reverse_proxy.bind).start()
     print(
@@ -24,12 +24,12 @@ if __name__ == '__main__':
 
     # 2.Init and run api micro-service
     MICRO_SERVICE_PORT = 3001
-    api_micro_service_A = components.MicroServiceServer(
+    api_micro_service_A = MicroServiceServer(
         server_type='api_server',
         name="api_service A",
         host='0.0.0.0',
         port=MICRO_SERVICE_PORT,
-        request_handler=components.APIMicroServiceHandler,
+        request_handler=APIMicroServiceHandler,
     )
     Thread(
         name=api_micro_service_A.name,
@@ -38,12 +38,12 @@ if __name__ == '__main__':
 
     # 3. Init and run another api micro-service B
     MICRO_SERVICEB_PORT = 3002
-    api_micro_service_B = components.MicroServiceServer(
+    api_micro_service_B = MicroServiceServer(
         server_type='api_server',
         name="api_service B",
         host='0.0.0.0',
         port=MICRO_SERVICEB_PORT,
-        request_handler=components.APIMicroServiceHandler,
+        request_handler=APIMicroServiceHandler,
     )
     Thread(
         name=api_micro_service_B.name,
@@ -52,12 +52,12 @@ if __name__ == '__main__':
 
     # 4. Init and run yet another api micro-service C
     MICRO_SERVICEC_PORT = 3003
-    api_micro_service_C = components.MicroServiceServer(
+    api_micro_service_C = MicroServiceServer(
         server_type='api_server',
         name="api_service C",
         host='0.0.0.0',
         port=MICRO_SERVICEC_PORT,
-        request_handler=components.APIMicroServiceHandler,
+        request_handler=APIMicroServiceHandler,
     )
     Thread(
         name=api_micro_service_C.name,

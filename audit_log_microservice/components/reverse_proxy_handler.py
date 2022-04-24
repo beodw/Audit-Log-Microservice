@@ -1,7 +1,9 @@
 from components.base_service import BaseService
+from components.decorators import get
 
 
 class ReverseProxyHandler(BaseService):
+    @get
     def process_request(self,):
         """ Method to implement a simple round-robin alg for load balancing amongst all ports in service registry. """
         if self.rate_limit():
