@@ -64,6 +64,6 @@ _Note: querying events and eventypes requires a special parameter 'logic' which 
 
 ### **Run tests by doing the following:**
 
-#### 1. cd to base directory of project
+##### 1. cd to base directory of project
 
-#### 2. Run python3 audit_log_microservice/test.py
+##### 2. Run python3 audit_log_microservice/test.py
