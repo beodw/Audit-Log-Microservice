@@ -173,7 +173,12 @@ class APIMicroServiceHandler(BaseService):
         event_type = self.pay_load['type']
         del self.pay_load['type']
         # check if event conforms to event-type schema
-        if set(self.pay_load.keys()) != set(result.get('fields')):
+        fields = None
+        if isinstance(result.get('fields'), str):
+            fields = set([result.get('fields')])
+        else:
+            fields = set(result.get('fields'))
+        if set(self.pay_load.keys()) != fields:
             return self.return_response_payload(raw_result={f'{event_type} Schema': result.get('fields')}, message=f"Event does not conform to event type schema for event type: {event_type}", status=400)
         # write event to db.
         self.pay_load['time_stamp'] = str(datetime.utcnow())
@@ -195,5 +200,5 @@ class APIMicroServiceHandler(BaseService):
             ->  In future implement routes in separate file. 
                 This is better separation of concerns and would be more maintainable in large projects with many routes
         """
-        print(f'Node {self.server.server_name} Processing request to', self.path)
+        # print(f'Node {self.server.server_name} Processing request to', self.path)
         return self.parse_route(routes_dict=self.ROUTES)

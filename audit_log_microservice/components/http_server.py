@@ -1,6 +1,6 @@
 import json
 import socket
-from threading import Timer, Lock
+from threading import Timer, Lock, Thread
 from socketserver import ThreadingMixIn
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from components.helpers import INTERNAL_AUTH_TOKEN, LOCAL_HOST, GROUP_PORT, BUFFER_SIZE, group_socket
@@ -84,7 +84,10 @@ class GatewayServer(Server):
     def bind(self) -> None:
         """ Method to init heart beat multicast and listening for gateway service and bind to host:port."""
         self.heartbeat_multicast()
-        self.listen_for_heart_beat(self.server_type)
+        Thread(
+            target=self.listen_for_heart_beat,
+            args=(self.server_type,),
+        ).start()
         super().serve_forever()
 
 
@@ -96,5 +99,8 @@ class MicroServiceServer(Server):
 
     def bind(self) -> None:
         """ Method to init heart beat listening for api microservice and bind to host:port."""
-        self.listen_for_heart_beat(self.server_type)
+        Thread(
+            target=self.listen_for_heart_beat,
+            args=(self.server_type,),
+        ).start()
         super().serve_forever()

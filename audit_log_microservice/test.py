@@ -1,4 +1,5 @@
-from tests import GatewayServerTests, ServiceInstanceTests
+# ServiceInstanceTests  # RateLimitTest GatewayServerTests
+from tests import ServiceInstanceTests
 import unittest
 
 if __name__ == '__main__':

@@ -58,7 +58,11 @@ _Note: querying events and eventypes requires a special parameter 'logic' which 
 
 # Testing
 
-## **Test can be run by doing the following:**
+## **Pre-requisites**
+
+### In order to run tests locally an instance of mongodb must be installed and running at localhost:27017. This is necessary for storing and retrieving the dummy data used for testing.
+
+## **Tests are ran by doing the following:**
 
 ### 1. cd to base directory of project
 

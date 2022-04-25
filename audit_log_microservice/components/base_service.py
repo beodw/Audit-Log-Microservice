@@ -2,7 +2,7 @@ from components.errors import log
 from http.server import BaseHTTPRequestHandler
 import json
 import socketserver
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Any
 from urllib.parse import unquote, unquote_plus
 from components.decorators import authenticate
 
@@ -13,6 +13,10 @@ class BaseService(BaseHTTPRequestHandler):
     def __init__(self, request: bytes, client_address: Tuple[str, int], server: socketserver.BaseServer) -> None:
         self.pay_load = {}  # instance variable to hold request details.
         super().__init__(request, client_address, server)
+
+    def log_message(self, format: str, *args: Any) -> None:
+        """ Override log message method to prevent terminal from cluttering with logs. """
+        ...
 
     def rate_limit(self,) -> bool:
         """

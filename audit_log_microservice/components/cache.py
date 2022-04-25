@@ -10,7 +10,7 @@ class Cache:
     Cache uses a write-back approach and is loaded lazily i.e records are only added, from db, when a cache miss occurs. 
     The Cache is split into events, event_types and client caches. Each of which are a separate class inheritiing from this class.
     Splitting reduces the number of records to search through since only a subset of all caches are needed to complete certain read/write operations successfully.
-    This increaces performance. Cache values are stored in a dict which gives O(n) read and write time complexity.
+    This increaces performance. Cache values are stored in a dict which gives an average of O(1) read and write time complexity.
     Lastly, cache is used in tandem with mutex locks to prevent race conditions when accessed by multiple instances of the micro-service.
     To Do:
         -> Implement cache a stand alone process like redis.
