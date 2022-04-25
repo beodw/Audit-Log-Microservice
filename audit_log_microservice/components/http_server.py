@@ -59,9 +59,11 @@ class Server(ThreadingMixIn, HTTPServer):
 
     def heartbeat_multicast(self,) -> None:
         """
-        Service discovery function.
+        Service discovery method.
         Sends UDP multicast packets intermittently to find active service instances.
-        Updates active services list.
+        To Do:
+            -> This approach works only if the service nodes share a network.
+            -> In future implement TLS/SLL to allow secure transmission to nodes running on a separate network.
         """
         ping_message = json.dumps(f'{INTERNAL_AUTH_TOKEN}').encode('utf-8')
         group_socket.sendto(ping_message, (LOCAL_HOST, GROUP_PORT))

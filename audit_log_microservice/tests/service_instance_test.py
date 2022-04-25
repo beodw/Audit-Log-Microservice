@@ -27,12 +27,11 @@ def prevent_rate_limit():
 class ServiceInstanceTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls) -> None:
-        # threading.Thread(target=micro_service_instance.shutdown).start()
+        micro_service_instance.shutdown()
         return super().tearDownClass()
 
     @classmethod
     def setUpClass(cls) -> None:
-        # threading.Thread(target=reverse_proxy.bind).start()
         threading.Thread(target=micro_service_instance.bind).start()
         return super().setUpClass()
 
