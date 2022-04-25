@@ -28,7 +28,7 @@
 
   ##### curl -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: YOUR_BEARER_TOKEN_GOES_HERE" -X GET http://localhost:3000/service-discovery
 
-- ### 3. This gives you the host:port value of an active instance of the api service. Subsequent queries can use this address to access the service.
+- #### 3. This gives you the host:port value of an active instance of the api service. Subsequent queries can use this address to access the service.
 
 # Creating Events and Event Types
 
@@ -56,14 +56,14 @@ _Note: querying events and eventypes requires a special parameter 'logic' which 
 
   #### curl -d "type=Test&FirstName=John&logic=AND" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: YOUR_BEARER_TOKEN_GOES_HERE" -X GET http://localhost:3001/events/query-events
 
-# Testing
+# Unit Testing
 
 ## **Pre-requisites**
 
-### In order to run tests locally an instance of mongodb must be installed and running at localhost:27017. This is necessary for storing and retrieving the dummy data used for testing.
+#### In order to run tests locally an instance of mongodb must be installed and running at localhost:27017. This is necessary for storing and retrieving the dummy data used for testing.
 
-## **Tests are ran by doing the following:**
+### **Run tests by doing the following:**
 
-### 1. cd to base directory of project
+#### 1. cd to base directory of project
 
-### 2. Run python3 audit_log_microservice/test.py
+#### 2. Run python3 audit_log_microservice/test.py
