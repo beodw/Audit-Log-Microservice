@@ -16,7 +16,7 @@
   - INTERNAL_BEARER_TOKEN="Specify the value you'd like to use for communcation amongst instances of the api services."
     Note: You can use openssl to generate a key to use
 - #### 3. Open a terminal window and cd into the base directory.
-- #### 4. Run docker compose up --build to deploy app.
+- #### 4. Run docker compose up --build audit-log-microservice to deploy app.
 - #### 5. Service will print entry point in terminal. This will be at http://0.0.0.0:3000/service-discovery
 
 ## Testing with CURL:
@@ -64,6 +64,6 @@ _Note: querying events and eventypes requires a special parameter 'logic' which 
 
 ### **Run tests by doing the following:**
 
-##### 1. cd to base directory of project
+- ##### 1. cd to base directory of project
 
-##### 2. Run python3 audit_log_microservice/test.py
+- ##### 2. Run python3 audit_log_microservice/test.py
