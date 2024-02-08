@@ -2,6 +2,7 @@ FROM ubuntu:focal-20220415
 
 WORKDIR /app
 
+
 RUN set -xe \
     && apt-get update -y \
     && apt-get install -y python3-pip

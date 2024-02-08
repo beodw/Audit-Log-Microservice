@@ -89,12 +89,15 @@ class ClientsCache(Cache):
         return True if self.values.get(client_ip) else False
 
     def check_request_rate(self, client_ip: str) -> bool:
-        client = self.values[client_ip]
+        try:
+            client = self.values[client_ip]
 
-        last_request = client['last_request']
-        last_request = datetime.strptime(last_request, "%Y-%m-%d %H:%M:%S.%f")
+            last_request = client['last_request']
+            last_request = datetime.strptime(last_request, "%Y-%m-%d %H:%M:%S.%f")
 
-        _1_second = timedelta(seconds=1)
-        diff = datetime.utcnow() - last_request
+            _1_second = timedelta(seconds=1)
+            diff = datetime.utcnow() - last_request
 
-        return diff < _1_second
+            return diff < _1_second
+        except Exception as e:
+            return False
