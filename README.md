@@ -16,7 +16,7 @@
   - INTERNAL_BEARER_TOKEN="Specify the value you'd like to use for communcation amongst instances of the api services."
     Note: You can use openssl to generate a key to use
 - #### 3. Open a terminal window and cd into the base directory.
-- #### 4. Run docker compose up --build audit-log-microservice to deploy app.
+- #### 4. Run docker compose up --build audit_log_service to deploy app.
 - #### 5. Service will print entry point in terminal. This will be at http://0.0.0.0:3000/service-discovery
 
 ## Testing with CURL:
